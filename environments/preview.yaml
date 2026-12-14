@@ -1,0 +1,4 @@
+components:
+  frontend:
+    image:
+      tag: "1.30.0-alpine"
