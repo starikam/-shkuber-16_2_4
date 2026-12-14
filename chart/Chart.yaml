@@ -1,0 +1,6 @@
+apiVersion: v2
+name: netology-web
+version: 0.1.0
+appVersion: "1.28.3"
+description: Приложение с отдельными компонентами nginx и multitool
+type: application
