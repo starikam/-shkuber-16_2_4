@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-test
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  restartPolicy: Never
+  containers:
+    - name: http
+      image: busybox:1.37.0
+      command: [/bin/sh, -ec]
+      args:
+        - |
+          check() {
+            url="$1"
+            expected="$2"
+            page=$(wget -T 8 -qO- "$url")
+            printf '%s\n' "$page" | grep -Fq "$expected"
+            printf '%s: %s\n' "$url" "$expected"
+          }
+          check 'http://{{ .Release.Name }}-frontend/' 'Welcome to nginx!'
+          check 'http://{{ .Release.Name }}-backend/' 'WBITT Network MultiTool'
